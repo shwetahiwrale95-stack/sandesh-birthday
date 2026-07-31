@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Private Birthday Surprise for Sandesh</title>
+  
+  <!-- Premium Google Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Dancing+Script:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Preloader Screen -->
+  <div id="preloader" class="preloader">
+    <div class="preloader-content">
+      <div class="preloader-crest">✨</div>
+      <h1 class="preloader-title">Surprise for Sandesh</h1>
+      <div class="preloader-bar-bg">
+        <div id="preloader-bar" class="preloader-bar"></div>
+      </div>
+      <p id="preloader-status" class="preloader-status">Preparing magical experience... 0%</p>
+    </div>
+  </div>
+
+  <!-- Background Aurora Glow Canvas -->
+  <canvas id="aurora-canvas"></canvas>
+
+  <!-- Fullscreen Particle, Rain & Starfield Canvas -->
+  <canvas id="starfield-canvas"></canvas>
+
+  <!-- Interactive Cursor Trail & Mouse Glow Canvas -->
+  <canvas id="cursor-trail-canvas"></canvas>
+
+  <!-- Background Music Track -->
+  <audio id="bg-music" src="/music.mp3" loop preload="auto"></audio>
+  
+  <!-- Floating Audio & Ambient Controller Widget -->
+  <div id="audio-widget" class="audio-widget">
+    <button id="audio-toggle" class="audio-toggle-btn" aria-label="Toggle Sound">
+      <span class="music-icon" id="audio-icon">🎵</span>
+      <span class="audio-text" id="audio-text">Music OFF</span>
+    </button>
+    
+    <div id="volume-control" class="volume-control">
+      <span class="vol-icon">🔉</span>
+      <input type="range" id="volume-slider" class="volume-slider" min="0" max="100" value="40" aria-label="Volume">
+      <span class="vol-icon">🔊</span>
+    </div>
+
+    <div id="track-badge" class="track-badge">🎵 Chhukar Mere Man Ko</div>
+  </div>
+
+  <!-- Floating Bottom-Left Back Button (Return Page by Page) -->
+  <button id="top-back-btn" class="top-back-btn hidden" aria-label="Go Back One Page">
+    <span class="back-icon">⬅️</span>
+    <span class="back-text">Back</span>
+  </button>
+
+  <!-- App Main Viewport -->
+  <main id="app-viewport">
+
+    <!-- ==========================================
+         SCENE 1: Cinematic Opener & Countdown
+         ========================================== -->
+    <section id="scene-1" class="scene active">
+      <div class="scene-container">
+        
+        <!-- Slow Fading Text Display -->
+        <div id="text-wrapper" class="text-wrapper">
+          <p id="cinematic-text" class="cinematic-text"></p>
+        </div>
+
+        <!-- 3-2-1 Countdown Overlay -->
+        <div id="countdown-wrapper" class="countdown-wrapper hidden">
+          <span id="countdown-number" class="countdown-num"></span>
+        </div>
+
+        <!-- Glowing Surprise Action Button -->
+        <div id="surprise-btn-wrapper" class="surprise-btn-wrapper hidden">
+          <button id="start-surprise-btn" class="gold-glow-btn">
+            <span class="btn-sparkle">✨</span>
+            <span class="btn-text">For You</span>
+            <span class="btn-sparkle">✨</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SCENE 2: Premium Password Screen
+         ========================================== -->
+    <section id="scene-2" class="scene hidden">
+      <div class="scene-container">
+        
+        <!-- Luxury Glassmorphism Card -->
+        <div class="glass-card" id="lock-card">
+          
+          <!-- Top Decorative Glow -->
+          <div class="card-glow-top"></div>
+
+          <!-- Lock Header -->
+          <div class="card-header">
+            <div class="lock-icon-badge" id="lock-badge">
+              <span class="lock-emoji" id="lock-emoji">🔒</span>
+            </div>
+            <h1 class="card-title"> Surprise</h1>
+            <p class="card-subheading">Devlope Somthing For Devloper.</p>
+          </div>
+
+          <!-- Password Form -->
+          <form id="password-form" class="password-form" autocomplete="off" onsubmit="return false;">
+            
+            <div class="input-wrapper" id="input-wrapper">
+              <input 
+                type="password" 
+                id="password-input" 
+                class="password-input" 
+                placeholder="Enter Secret Password" 
+                spellcheck="false"
+                required
+              />
+              <button type="button" id="toggle-pwd-btn" class="pwd-toggle-btn" aria-label="Toggle password visibility">
+                <svg id="eye-icon-show" class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <svg id="eye-icon-hide" class="eye-icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                  <line x1="1" y1="1" x2="23" y2="23"></line>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Custom Error Notification -->
+            <div id="error-message" class="custom-error hidden" role="alert">
+              <span class="error-icon">⚠️</span>
+              <span id="error-text">Incorrect Password. Please try again.</span>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" id="unlock-btn" class="gold-glow-btn unlock-btn">
+              <span class="btn-text">Unlock</span>
+            </button>
+          </form>
+
+          <!-- Access Granted State (Revealed on Correct Password) -->
+          <div id="access-granted-container" class="access-granted-container hidden">
+            <div class="success-ring">
+              <span class="unlocked-icon">🔓</span>
+            </div>
+            <h2 class="success-title">Good </h2>
+            <p class="success-message">Welcome Sandesh!</b> Chala Gharatttt...</p>
+            <div class="golden-loader">
+              <div class="golden-loader-bar"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SCENE 3: Luxury 3D Gift Box & Opening
+         ========================================== -->
+    <section id="scene-3" class="scene hidden">
+      <div class="scene-container gift-scene-container">
+        
+        <!-- Screen Flash Overlay for Gift Opening -->
+        <div id="golden-flash-overlay" class="golden-flash-overlay"></div>
+
+        <!-- Confetti & Sparkles Canvas for Scene 3 -->
+        <canvas id="confetti-canvas" class="confetti-canvas"></canvas>
+
+        <!-- Gift Wrapper with 3D Box & Orbiting Sparkles -->
+        <div id="gift-wrapper" class="gift-wrapper">
+          
+          <!-- Ambient Gold Glow Aura behind box -->
+          <div class="gift-glow-aura"></div>
+
+          <!-- Orbiting Sparkles Effect -->
+          <div class="gift-sparkles-container">
+            <span class="orbit-sparkle s1">✦</span>
+            <span class="orbit-sparkle s2">✧</span>
+            <span class="orbit-sparkle s3">✨</span>
+            <span class="orbit-sparkle s4">✦</span>
+            <span class="orbit-sparkle s5">✨</span>
+          </div>
+
+          <!-- Interactive 3D Luxury Gift Box -->
+          <div id="gift-box-3d" class="gift-box-3d" role="button" tabindex="0" aria-label="Open Birthday Gift Box">
+            
+            <!-- Box Lid -->
+            <div class="gift-lid" id="gift-lid">
+              <div class="lid-top"></div>
+              <div class="lid-ribbon-h"></div>
+              <div class="lid-ribbon-v"></div>
+              <div class="lid-bow">
+                <div class="bow-loop left"></div>
+                <div class="bow-loop right"></div>
+                <div class="bow-center"></div>
+              </div>
+            </div>
+
+            <!-- Box Main Body -->
+            <div class="gift-body">
+              <div class="body-ribbon-v"></div>
+              <div class="body-ribbon-h"></div>
+              <!-- Light Beams streaming from inside box on opening -->
+              <div id="gift-light-beams" class="gift-light-beams"></div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Sequential Text Messages -->
+        <div class="gift-text-container">
+          <p id="gift-line-1" class="gift-line hidden"> gift for you .</p>
+          <p id="gift-line-2" class="gift-line hidden">Khol dee  ❤️</p>
+        </div>
+
+        <!-- Initial Action Control -->
+        <div id="gift-action-wrapper" class="gift-action-wrapper hidden">
+          <button id="open-gift-btn" class="gold-glow-btn open-gift-btn">
+            <span class="btn-sparkle">🎁</span>
+            <span class="btn-text">daba de yaar </span>
+            <span class="btn-sparkle">✨</span>
+          </button>
+        </div>
+
+        <!-- Post-Opening Continue Action (Shown after animation) -->
+        <div id="scene3-continue-wrapper" class="scene3-continue-wrapper hidden">
+          <button id="scene3-continue-btn" class="gold-glow-btn continue-btn">
+            <span class="btn-sparkle">✨</span>
+            <span class="btn-text">Our Ek Bar</span>
+            <span class="btn-sparkle">✨</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SCENE 4: The Grand Birthday Reveal
+         ========================================== -->
+    <section id="scene-4" class="scene hidden">
+      <div class="scene-container reveal-scene-container">
+        
+        <!-- Dedicated Celebration Canvas for 60 FPS Fireworks, Balloons & Confetti -->
+        <canvas id="celebration-canvas" class="celebration-canvas"></canvas>
+
+        <!-- Center Ambient Golden Light Radial Burst -->
+        <div id="reveal-light-aura" class="reveal-light-aura"></div>
+
+        <!-- Main Reveal Titles & Birthday Message -->
+        <div class="reveal-content">
+          <h1 id="reveal-headline" class="reveal-headline hidden">🎉 Happiest Birthday Buddyy 🎉</h1>
+          <p id="reveal-subheading" class="reveal-subheading hidden">Sudhara Ata Jara</p>
+        </div>
+
+        <!-- Interactive Action Button: Celebrate Together -->
+        <div id="celebrate-btn-wrapper" class="celebrate-btn-wrapper hidden">
+          <button id="celebrate-btn" class="gold-glow-btn celebrate-btn">
+            <span class="btn-sparkle">💖</span>
+            <span class="btn-text">kay mang karaych na celebrate as</span>
+            <span class="btn-sparkle">✨</span>
+          </button>
+        </div>
+
+        <!-- Memories Transition Message (Shown after Celebrate click) -->
+        <div id="memories-msg-wrapper" class="memories-msg-wrapper hidden">
+          <div class="memories-card">
+            <span class="memories-sparkle">✨</span>
+            <p id="memories-text" class="memories-text">Let's relive some beautiful memories...</p>
+            <span class="memories-sparkle">✨</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SCENE 5: The Memory Dairy
+         ========================================== -->
+    <section id="scene-5" class="scene hidden">
+      <div class="scene-container diary-scene-container">
+        
+        <!-- Warm Golden Overhead Spotlight -->
+        <div id="diary-spotlight" class="diary-spotlight"></div>
+
+        <!-- Closed Leather Diary View -->
+        <div id="diary-closed-view" class="diary-closed-view">
+          
+          <!-- Realistic 3D Vintage Leather Diary -->
+          <div id="diary-cover-3d" class="diary-cover-3d" role="button" tabindex="0" aria-label="Open Memory Diary">
+            <!-- Spine Fold Shadow -->
+            
+            
+            <!-- Cover Front Surface -->
+            <div class="diary-cover-front">
+              <div class="cover-gold-border">
+                <div class="cover-corner-ornament top-left"></div>
+                <div class="cover-corner-ornament top-right"></div>
+                <div class="cover-corner-ornament bottom-left"></div>
+                <div class="cover-corner-ornament bottom-right"></div>
+                
+                <div class="cover-embossed-title">
+                  <span class="cover-heart-icon">❤️</span>
+                  <h2 class="diary-title-text">its your day </h2>
+                  <span class="diary-subtitle-text">Handsome</span>
+                </div>
+              </div>
+
+              <!-- Golden Metallic Clasp/Lock -->
+              <div class="cover-gold-lock" id="cover-gold-lock">
+                <span class="lock-keyhole">🔑</span>
+              </div>
+            </div>
+
+            <!-- Soft Ground Drop Shadow -->
+            <div class="diary-shadow"></div>
+          </div>
+
+          <!-- Prompt Subtitle below diary -->
+          <p id="diary-closed-subtitle" class="diary-closed-subtitle">
+            Every page holds a beautiful character in you...
+          </p>
+
+          <!-- Open Diary Action Button -->
+          <div id="open-diary-btn-wrapper" class="open-diary-btn-wrapper">
+            <button id="open-diary-btn" class="gold-glow-btn open-diary-btn">
+              <span class="btn-sparkle">📖</span>
+              <span class="btn-text">Open karalee broww </span>
+              <span class="btn-sparkle">✨</span>
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Open Interactive Book View -->
+        <div id="diary-open-view" class="diary-open-view hidden">
+          
+          <!-- Realistic Open Paper Book Container -->
+          <div class="open-diary-book" id="open-diary-book">
+            
+            <!-- Book Center Spine Shadow -->
+            <div class="book-spine-fold"></div>
+
+            <!-- Left Page Corner Ornamentation -->
+            <div class="page-corner-decor left-top">❀</div>
+            <div class="page-corner-decor right-bottom">✿</div>
+
+            <!-- PAGE 1 -->
+            <div id="diary-page-1" class="diary-page active-page">
+              <div class="page-content">
+                <!-- Photo Frame 1 -->
+                <div class="photo-frame-wrapper">
+                  <div class="gold-photo-frame">
+                    <img id="diary-photo-1" class="diary-photo" src="/p1.png" alt="Memory Photo 1" />
+                  </div>
+                  <span class="photo-caption">✨ Irreplaceable ✨</span>
+                </div>
+
+                <!-- Page Text -->
+                <div class="page-text-wrapper">
+                  <h2 class="diary-page-heading">Buddy thodi tarif karungi sehale..❤️</h2>
+                  <p class="diary-handwritten-text">
+                    "This diary isn't made of paper...<br/>
+                    It's made of your Silly version's."
+                  </p>
+                  
+                  <div class="page-nav-controls">
+                    <button class="gold-glow-btn page-next-btn" data-next="2">
+                      <span class="btn-text">Palat de ➡</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="page-number">- 1 -</div>
+            </div>
+
+            <!-- PAGE 2 -->
+            <div id="diary-page-2" class="diary-page hidden-page">
+              <div class="page-content">
+                <!-- Photo Frame 2 -->
+                <div class="photo-frame-wrapper">
+                  <div class="gold-photo-frame">
+                    <img id="diary-photo-2" class="diary-photo" src="/p2.png" alt="Memory Photo 2" />
+                  </div>
+                  <span class="photo-caption">💫 Compassionate 💫 </span>
+                </div>
+
+                <!-- Page Text -->
+                <div class="page-text-wrapper">
+                  <h2 class="diary-page-heading">Remarkable </h2>
+                  <p class="diary-handwritten-text">
+                    "Your laugh...<br/>
+                    Your conversation...<br/>
+                    Every moment...<br/>
+                  You are always searching for something—within<br/> yourself and in the world.
+"
+                  </p>
+                  
+                  <div class="page-nav-controls dual-nav">
+                    <button class="gold-glow-btn page-prev-btn" data-prev="1">
+                      <span class="btn-text">⬅ Previous</span>
+                    </button>
+                    <button class="gold-glow-btn page-next-btn" data-next="3">
+                      <span class="btn-text">chala Samor ➡</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="page-number">- 2 -</div>
+            </div>
+
+            <!-- PAGE 3 -->
+            <div id="diary-page-3" class="diary-page hidden-page">
+              <div class="page-content">
+                <!-- Photo Frame 3 -->
+                <div class="photo-frame-wrapper">
+                  <div class="gold-photo-frame">
+                    <img id="diary-photo-3" class="diary-photo" src="/p3.png" alt="Memory Photo 3" />
+                  </div>
+                  <span class="photo-caption">🌟 Unstoppable 🌟</span>
+                </div>
+
+                <!-- Page Text -->
+                <div class="page-text-wrapper">
+                  <h2 class="diary-page-heading">No Najar Please </h2>
+                  <p class="diary-handwritten-text">
+                    "Watching you stay committed to your goals is truly inspiring."
+                  </p>
+                  
+                  <div class="page-nav-controls dual-nav">
+                    <button class="gold-glow-btn page-prev-btn" data-prev="2">
+                      <span class="btn-text">⬅ Previous</span>
+                    </button>
+                    <button class="gold-glow-btn page-next-btn" data-next="4">
+                      <span class="btn-text">Age Badhee ➡</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="page-number">- 3 -</div>
+            </div>
+
+            <!-- PAGE 4 (LAST PAGE) -->
+            <div id="diary-page-4" class="diary-page hidden-page">
+              <div class="page-content">
+                <!-- Photo Frame 4 -->
+                <div class="photo-frame-wrapper">
+                  <div class="gold-photo-frame">
+                    <img id="diary-photo-4" class="diary-photo" src="/p4.png" alt="Memory Photo 4" />
+                  </div>
+                  <span class="photo-caption">❤️ Priceless You are❤️ </span>
+                </div>
+
+                <!-- Page Text -->
+                <div class="page-text-wrapper">
+                  <h2 class="diary-page-heading">Ready to relive our memories?</h2>
+                  <p class="diary-handwritten-text">
+                    "you are looking so Handsome Buddy jab tu hasata hai❤️"
+                  </p>
+                  
+                  <div class="page-nav-controls dual-nav">
+                    <button class="gold-glow-btn page-prev-btn" data-prev="3">
+                      <span class="btn-text">⬅ Previous</span>
+                    </button>
+                    <button id="scene5-continue-btn" class="gold-glow-btn continue-btn">
+                      <span class="btn-sparkle">✨</span>
+                      <span class="btn-text">Continue</span>
+                      <span class="btn-sparkle">✨</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="page-number">- 4 -</div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SCENE 6: Memory Gallery
+         ========================================== -->
+    <section id="scene-6" class="scene hidden">
+      <div class="scene-container gallery-scene-container">
+        
+        <!-- Night Sky Twinkling Canvas -->
+        <canvas id="gallery-stars-canvas" class="gallery-stars-canvas"></canvas>
+
+        <!-- Floating Particles & Hearts Canvas -->
+        <canvas id="gallery-particles-canvas" class="gallery-particles-canvas"></canvas>
+
+        <!-- Main Gallery Stage (Visible during slideshow) -->
+        <div id="gallery-main-stage" class="gallery-main-stage">
+          
+          <!-- Gallery Title Header -->
+          <div class="gallery-header">
+            <h1 id="gallery-title" class="gallery-title">✨ Tudum Tadavvvv ✨</h1>
+            <p id="gallery-subtitle" class="gallery-subtitle">"Wish You Happy Birthday ..."</p>
+          </div>
+
+          <!-- Floating Golden Frame Slideshow Stage -->
+          <div class="slideshow-wrapper">
+            
+            <!-- Left Nav Arrow -->
+            <button id="gallery-prev-btn" class="gallery-nav-btn prev-btn" aria-label="Previous Slide">
+              <span>‹</span>
+            </button>
+
+            <!-- Floating Golden Mirror Frame -->
+            <div id="gallery-gold-frame" class="gallery-gold-frame">
+              <div class="frame-inner-border">
+                
+                <!-- Image Container with Ken Burns Zoom -->
+                <div class="slide-image-container">
+                  <img id="gallery-current-img" class="gallery-current-img" src="/p1.png" alt="Memory Slide" />
+                </div>
+
+                <!-- Slide Progress Bar -->
+                <div class="slide-timer-bar-wrapper">
+                  <div id="slide-timer-bar" class="slide-timer-bar"></div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Right Nav Arrow -->
+            <button id="gallery-next-btn" class="gallery-nav-btn next-btn" aria-label="Next Slide">
+              <span>›</span>
+            </button>
+
+          </div>
+
+          <!-- Slide Caption Card -->
+          <div class="caption-card-wrapper">
+            <div id="gallery-caption-card" class="gallery-caption-card">
+              <span class="caption-quote-mark left">“</span>
+              <p id="gallery-caption-text" class="gallery-caption-text">
+                The beginning of countless beautiful memories ❤️
+              </p>
+              <span class="caption-quote-mark right">”</span>
+            </div>
+          </div>
+
+          <!-- Slideshow Dots Indicator -->
+          <div id="gallery-dots-container" class="gallery-dots-container">
+            <button class="gallery-dot active" data-index="0" aria-label="Slide 1"></button>
+            <button class="gallery-dot" data-index="1" aria-label="Slide 2"></button>
+            <button class="gallery-dot" data-index="2" aria-label="Slide 3"></button>
+            <button class="gallery-dot" data-index="3" aria-label="Slide 4"></button>
+            <button class="gallery-dot" data-index="4" aria-label="Slide 5"></button>
+            <button class="gallery-dot" data-index="5" aria-label="Slide 6"></button>
+          </div>
+
+        </div>
+
+        <!-- Slideshow Finale View (Fades in after last photo) -->
+        <div id="gallery-finale-view" class="gallery-finale-view hidden">
+          <div class="finale-content">
+            <h2 id="finale-text" class="finale-text hidden">
+              "Some People are never be forgatable, like you ..."
+            </h2>
+
+            <div id="letter-btn-wrapper" class="letter-btn-wrapper hidden">
+              <button id="read-letter-btn" class="gold-glow-btn read-letter-btn">
+                <span class="btn-sparkle">💌</span>
+                <span class="btn-text">khuch likha hai, padhale..</span>
+                <span class="btn-sparkle">✨</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SCENE 7: The Letter From The Heart
+         ========================================== -->
+    <section id="scene-7" class="scene hidden">
+      <div class="scene-container letter-scene-container">
+        
+        <!-- Golden Particles Canvas -->
+        <canvas id="letter-particles-canvas" class="letter-particles-canvas"></canvas>
+
+        <!-- STAGE 1: Vintage Envelope View -->
+        <div id="envelope-stage" class="envelope-stage">
+          <div class="envelope-wrapper" id="envelope-wrapper">
+            
+            <div class="envelope" id="envelope-element">
+              <!-- Back flap -->
+              <div class="envelope-back"></div>
+              
+              <!-- Top closing flap -->
+              <div class="envelope-top-flap" id="envelope-top-flap"></div>
+              
+              <!-- Paper edge peeking out -->
+              <div class="envelope-paper-peek" id="envelope-paper-peek"></div>
+              
+              <!-- Side & Bottom flaps -->
+              <div class="envelope-left-flap"></div>
+              <div class="envelope-right-flap"></div>
+              <div class="envelope-bottom-flap"></div>
+
+              <!-- Golden Wax Seal -->
+              <div class="wax-seal" id="wax-seal">
+                <div class="wax-seal-inner">
+                  <span class="wax-icon">💖</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Subtitle & Action Button below envelope -->
+          <div class="envelope-subtitle-group" id="envelope-subtitle-group">
+            <p class="envelope-hint-text">
+              <span class="envelope-emoji">💌</span><br />
+              "This letter was written only for you Darling ..."
+            </p>
+            <button id="open-letter-btn" class="gold-glow-btn open-letter-btn">
+              <span class="btn-sparkle">✨</span>
+              <span class="btn-text">Open bhi Kar de</span>
+              <span class="btn-sparkle">✨</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- STAGE 2: Unfolded Vintage Letter View -->
+        <div id="letter-stage" class="letter-stage hidden">
+          <div class="vintage-letter-paper" id="vintage-letter-paper">
+            
+            <!-- Golden Corner Accents -->
+            <div class="paper-corner top-left"></div>
+            <div class="paper-corner top-right"></div>
+            <div class="paper-corner bottom-left"></div>
+            <div class="paper-corner bottom-right"></div>
+
+            <!-- Soft Vignette Lighting -->
+            <div class="paper-vignette"></div>
+
+            <!-- Floating Hearts Container -->
+            <div class="letter-hearts-container" id="letter-hearts-container"></div>
+
+            <!-- Typewriter Text Container -->
+            <div class="letter-text-content" id="letter-text-content"></div>
+
+            <!-- Typing Cursor Indicator -->
+            <span id="letter-cursor" class="letter-cursor hidden">|</span>
+
+          </div>
+
+          <!-- STAGE 3: Post-Letter Surprise Prompt & Back Option -->
+          <div id="letter-finale-prompt" class="letter-finale-prompt hidden">
+            <p class="finale-surprise-text">"Devloper Hai to Cake bhi yese hi milegooo"</p>
+            <button id="scene7-continue-btn" class="gold-glow-btn scene7-continue-btn">
+              <span class="btn-sparkle">🎂</span>
+              <span class="btn-text">Celebrating Cake</span>
+              <span class="btn-sparkle">✨</span>
+            </button>
+          </div>
+
+          <!-- Back Option below letter -->
+          <div id="letter-back-container" class="letter-back-container">
+            <button id="scene7-letter-back-btn" class="gold-glow-btn scene7-letter-back-btn">
+              <span class="btn-sparkle">⬅️</span>
+              <span class="btn-text">Back (Previous Page)</span>
+              <span class="btn-sparkle">✨</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SCENE 7.5: After Letter Navigation Page
+         ========================================== -->
+    <section id="scene-after-letter" class="scene hidden">
+      <div class="scene-container after-letter-container">
+        
+        <div class="after-letter-card" id="after-letter-card">
+          <!-- Decorative Top Icon -->
+          <div class="card-icon-wrapper">
+            <span class="card-large-emoji">🎂</span>
+          </div>
+
+          <!-- Message Header -->
+          <h2 class="after-letter-title">Birthday Celebration</h2>
+          <p class="after-letter-subtitle">
+            "Ready for the grand cake cutting kabhi kiya hai yesa birthday!"
+          </p>
+
+          <!-- Divider -->
+          <div class="gold-divider-line"></div>
+
+          <!-- Action Buttons Group: ONLY Celebrating Cake option -->
+          <div class="after-letter-actions">
+            <!-- Proceed to Celebration Option -->
+            <button id="continue-to-cake-btn" class="gold-glow-btn continue-cake-btn">
+              <span class="btn-sparkle">🎂</span>
+              <span class="btn-text">Celebrating Cake</span>
+              <span class="btn-sparkle">✨</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SCENE 8: The Birthday Celebration
+         ========================================== -->
+    <section id="scene-8" class="scene hidden">
+      <div class="scene-container celebration-scene-container">
+        
+        <!-- Background Canvas for Stars, Fireflies, Fireworks & Confetti -->
+        <canvas id="celebration-canvas" class="celebration-canvas"></canvas>
+
+        <!-- Floating Balloons Container -->
+        <div id="balloons-container" class="balloons-container"></div>
+
+        <!-- Main Celebration Content Stage -->
+        <div id="celebration-stage" class="celebration-stage">
+          
+          <!-- Status Title Header -->
+          <div class="celebration-header">
+            <h1 id="celebration-status-title" class="celebration-status-title">
+              Make a Birthday Wish...
+            </h1>
+            <p id="celebration-status-subtitle" class="celebration-status-subtitle">
+              Close your eyes and make a wish from your heart
+            </p>
+          </div>
+
+          <!-- 3D Realistic Luxury 3-Layer Birthday Cake -->
+          <div class="cake-3d-wrapper" id="cake-3d-wrapper">
+            
+            <!-- Animated Knife Overlay for Cake Cutting -->
+            <div id="cake-knife" class="cake-knife hidden">🔪</div>
+
+            <!-- Glowing Happy Birthday Topper -->
+            <div class="cake-topper" id="cake-topper">
+              <span>✨ Happy Birthday Bhoplyaa✨</span>
+            </div>
+
+            <!-- Candles Row (5 Candles with Animated Flames) -->
+            <div class="candles-row" id="candles-row">
+              <div class="candle" id="candle-1">
+                <div class="candle-wick"></div>
+                <div class="candle-flame" id="flame-1"></div>
+                <div class="candle-smoke hidden" id="smoke-1"></div>
+              </div>
+              <div class="candle" id="candle-2">
+                <div class="candle-wick"></div>
+                <div class="candle-flame" id="flame-2"></div>
+                <div class="candle-smoke hidden" id="smoke-2"></div>
+              </div>
+              <div class="candle" id="candle-3">
+                <div class="candle-wick"></div>
+                <div class="candle-flame" id="flame-3"></div>
+                <div class="candle-smoke hidden" id="smoke-3"></div>
+              </div>
+              <div class="candle" id="candle-4">
+                <div class="candle-wick"></div>
+                <div class="candle-flame" id="flame-4"></div>
+                <div class="candle-smoke hidden" id="smoke-4"></div>
+              </div>
+              <div class="candle" id="candle-5">
+                <div class="candle-wick"></div>
+                <div class="candle-flame" id="flame-5"></div>
+                <div class="candle-smoke hidden" id="smoke-5"></div>
+              </div>
+            </div>
+
+            <!-- Cake Body Layers -->
+            <div class="cake-body" id="cake-body">
+              
+              <!-- Layer 1 (Top Layer - Splitable into Left & Right) -->
+              <div class="cake-layer layer-top" id="cake-layer-top">
+                <div class="layer-half left" id="top-left-half">
+                  <div class="choc-drip"></div>
+                  <div class="gold-pearls"></div>
+                </div>
+                <div class="layer-half right" id="top-right-half">
+                  <div class="choc-drip"></div>
+                  <div class="gold-pearls"></div>
+                </div>
+              </div>
+
+              <!-- Layer 2 (Middle Layer with Cream Roses) -->
+              <div class="cake-layer layer-middle" id="cake-layer-middle">
+                <div class="cream-roses">
+                  <span class="rose">🌹</span>
+                  <span class="rose">🌸</span>
+                  <span class="rose">🌹</span>
+                </div>
+                <div class="gold-ribbon"></div>
+              </div>
+
+              <!-- Layer 3 (Bottom Layer Base) -->
+              <div class="cake-layer layer-bottom" id="cake-layer-bottom">
+                <div class="gold-trim"></div>
+              </div>
+
+            </div>
+
+            <!-- Glass Cake Stand Base -->
+            <div class="cake-stand">
+              <div class="stand-plate"></div>
+              <div class="stand-stem"></div>
+              <div class="stand-foot"></div>
+            </div>
+
+          </div>
+
+          <!-- Interactive Action Buttons & Celebration Banner -->
+          <div class="celebration-controls" id="celebration-controls">
+            
+            <!-- Step 1: Blow Candles Button -->
+            <button id="blow-candles-btn" class="gold-glow-btn blow-candles-btn">
+              <span class="btn-sparkle">🕯</span>
+              <span class="btn-text">Blow the Candles</span>
+              <span class="btn-sparkle">✨</span>
+            </button>
+
+            <!-- Step 2: Cut Cake Button -->
+            <button id="cut-cake-btn" class="gold-glow-btn cut-cake-btn hidden">
+              <span class="btn-sparkle">🔪</span>
+              <span class="btn-text">Cut the Cake</span>
+              <span class="btn-sparkle">✨</span>
+            </button>
+
+            <!-- Step 3: Grand Birthday Celebration Banner -->
+            <div id="grand-celebration-banner" class="grand-celebration-banner hidden">
+              <h2 class="grand-title">🎉 HAPPY BIRTHDAY SANDESH 🎉</h2>
+              <p class="grand-subtitle">
+                "May your life always be filled with happiness, love and success."
+              </p>
+            </div>
+
+            <!-- Step 4: Final Surprise Button -->
+            <button id="final-surprise-btn" class="gold-glow-btn final-surprise-btn hidden">
+              <span class="btn-sparkle">✨</span>
+              <span class="btn-text">Final Surprise</span>
+              <span class="btn-sparkle">✨</span>
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SCENE 9: The Final Surprise & End Credits
+         ========================================== -->
+    <section id="scene-9" class="scene hidden">
+      <div class="scene-container final-surprise-container">
+        
+        <!-- Fullscreen Canvas for Stars, Lanterns, Particle Heart & Fireworks -->
+        <canvas id="final-canvas" class="final-canvas"></canvas>
+
+        <!-- Glowing Full Moon Effect -->
+        <div class="glowing-moon"></div>
+
+        <!-- Sky Lanterns DOM Container -->
+        <div id="sky-lanterns-container" class="sky-lanterns-container"></div>
+
+        <!-- Stage Container for Messages, Heart Text & Credits -->
+        <div class="final-stage-container">
+
+          <!-- Sentence-by-Sentence Animated Message Container -->
+          <div id="final-message-box" class="final-message-box">
+            <p id="final-line-1" class="final-line hidden">Some people become memories...</p>
+            <p id="final-line-2" class="final-line hidden">Some become blessings...</p>
+            <p id="final-line-3" class="final-line hidden">Some become family...</p>
+            <p id="final-line-4" class="final-line hidden">And then...</p>
+            <p id="final-line-5" class="final-line hidden">There are people...</p>
+            <p id="final-line-6" class="final-line highlight-line hidden">who simply make life more beautiful.</p>
+          </div>
+
+          <!-- Special Golden Birthday Greeting Banner -->
+          <div id="final-greeting-banner" class="final-greeting-banner hidden">
+            <span class="golden-sparkle-icon">✨</span>
+            <h1 class="final-birthday-heading">Happy Birthday Vangya</h1>
+            <span class="golden-sparkle-icon">✨</span>
+          </div>
+
+          <!-- Blessings & Wishes Block -->
+          <div id="final-wishes-box" class="final-wishes-box hidden">
+            <p class="wish-line">May your smile never fade.</p>
+            <p class="wish-line">May every dream come true.</p>
+            <p class="wish-line">May every new year of your life bring happiness, success and peace.</p>
+            <p class="wish-line highlight">Thank you for being such a wonderful person in my Life.</p>
+          </div>
+
+          <!-- Heart Text Overlay -->
+          <div id="heart-text-overlay" class="heart-text-overlay hidden">
+            <span class="heart-grateful-text">Forever Grateful ❤️</span>
+          </div>
+
+          <!-- End Credits Block -->
+          <div id="end-credits-box" class="end-credits-box hidden">
+            <div class="credits-author">
+              <span class="credit-sub">Made with ❤️</span>
+              <span class="credit-by">by</span>
+              <h2 class="credit-name">Yours...</h2>
+            </div>
+            <p class="credit-journey">"Thank you for taking this journey."</p>
+          </div>
+
+          <!-- "The End" Screen -->
+          <div id="the-end-box" class="the-end-box hidden">
+            <h1 class="the-end-title">The End</h1>
+          </div>
+
+          <!-- Return to End Options Button (When re-viewing last message) -->
+          <div id="return-end-options-container" class="return-end-options-container hidden">
+            <button id="return-to-end-menu-btn" class="gold-glow-btn return-menu-btn">
+              <span class="btn-sparkle">📜</span>
+              <span class="btn-text">Options Menu</span>
+              <span class="btn-sparkle">✨</span>
+            </button>
+          </div>
+
+          <!-- Final Navigation Card (Options at the end) -->
+          <div id="final-navigation-card" class="after-letter-card final-nav-card hidden">
+            <div class="card-icon-wrapper">
+              <span class="card-large-emoji">✨</span>
+            </div>
+
+            <h2 class="after-letter-title">A Journey of Memories</h2>
+            <p class="after-letter-subtitle">
+              "Thank you for sharing these special moments."
+            </p>
+
+            <div class="gold-divider-line"></div>
+
+            <div class="after-letter-actions">
+              <!-- Back to Last Message Option -->
+              <button id="back-to-last-message-btn" class="gold-glow-btn back-message-btn">
+                <span class="btn-sparkle">👈</span>
+                <span class="btn-text">Back to Last Message</span>
+                <span class="btn-sparkle">✨</span>
+              </button>
+
+              <!-- Return to First Page Option -->
+              <button id="final-return-first-page-btn" class="gold-glow-btn return-first-btn">
+                <span class="btn-sparkle">🔄</span>
+                <span class="btn-text">Return to First Page</span>
+                <span class="btn-sparkle">✨</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
